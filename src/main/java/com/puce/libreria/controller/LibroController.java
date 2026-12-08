@@ -7,7 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-import org.thymeleaf.model.IAttribute;
+import jakarta.validation.Valid;
 
 import java.util.List;
 import java.util.Optional;
@@ -43,7 +43,10 @@ public class LibroController {
 
     //ENVIAR LOS DATOS A LA BASE
     @PostMapping("/registrarLibro")
-    public String guardarLibro(Libro libro) {
+    public String guardarLibro(@Valid Libro libro, BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return "pages/libroform";
+        }
         libroService.guardarLibro(libro);
         return "redirect:/libros";
     }
@@ -53,8 +56,8 @@ public class LibroController {
     @GetMapping("/actualizarLibro/{id}")
     public String actualizarLibro(@PathVariable long id, Model model){
         Optional<Libro> libro = libroService.buscarlibroById(id);
-        model.addAttribute("libro", libro);
-        return "pages/libroForm";
+        model.addAttribute("libro", libro.orElseThrow(() -> new RuntimeException("Libro no existe.")));
+        return "pages/libroform";
     }
 
 

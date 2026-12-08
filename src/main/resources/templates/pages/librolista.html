@@ -36,6 +36,15 @@
                 Número de Páginas
             </th>
             <th scope="col" class="px-6 py-3 font-medium">
+                ISBN
+            </th>
+            <th scope="col" class="px-6 py-3 font-medium">
+                Año de publicación
+            </th>
+            <th scope="col" class="px-6 py-3 font-medium">
+                Idioma
+            </th>
+            <th scope="col" class="px-6 py-3 font-medium">
                 Acciones
             </th>
         </tr>
@@ -49,6 +58,12 @@
             <td th:text="${libro.genero}" class="px-6 py-4">
             </td>
             <td th:text="${libro.paginas}" class="px-6 py-4 bg-neutral-secondary-soft">
+            </td>
+            <td th:text="${libro.isbn}" class="px-6 py-4">
+            </td>
+            <td th:text="${libro.anioPublicacion}" class="px-6 py-4 bg-neutral-secondary-soft">
+            </td>
+            <td th:text="${libro.idioma}" class="px-6 py-4">
             </td>
             <td class="px-6 py-4 flex gap-4">
                 <a th:href="@{/libros/actualizarLibro/} +${libro.id}" class="underline text-blue-600 cursor-pointer">Actualizar</a>

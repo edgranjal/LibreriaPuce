@@ -56,6 +56,9 @@ public class LibroService {
         libroExistente.setEditorial(libro.getEditorial());
         libroExistente.setGenero(libro.getGenero());
         libroExistente.setPaginas(libro.getPaginas());
+        libroExistente.setIsbn(libro.getIsbn());
+        libroExistente.setAnioPublicacion(libro.getAnioPublicacion());
+        libroExistente.setIdioma(libro.getIdioma());
         return libroRepository.save(libroExistente);
     }
 
